@@ -300,6 +300,53 @@
     min-height: 40px;
     margin-top: 4px;
   }
+  .eb-badge-wide {
+    border-radius: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+  .eb-events {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .eb-ev {
+    background: rgba(250, 246, 240, 0.06);
+    border: 1px solid rgba(197, 164, 109, 0.35);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .eb-ev-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.45;
+  }
+  .eb-ev-name em {
+    font-style: normal;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .eb-ev-price {
+    margin-top: 5px;
+    font-size: 13px;
+    color: rgba(250, 246, 240, 0.72);
+  }
+  .eb-ev-price strong {
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .eb-ev-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: rgba(250, 246, 240, 0.68);
+  }
+  .eb-extra {
+    font-size: 12.5px;
+    color: var(--gold);
+    margin: 0;
+  }
 
   /* SIGNATURE CARDS */
   .sig-list {
@@ -757,10 +804,11 @@
   .modal-box {
     width: 100%;
     max-width: 390px;
+    max-height: 88vh;
+    overflow-y: auto;
     background: var(--ivory);
     border: 2px solid var(--gold);
     border-radius: 22px;
-    overflow: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     animation: popIn 0.22s ease-out;
   }
@@ -829,6 +877,30 @@
     font-weight: 700;
     border-left: 1px solid var(--line);
   }
+  .modal-eyebrow.ko {
+    font-family: 'Bodoni Moda', 'Hahmlet', serif;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+  .modal-price {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-dark);
+  }
+  .modal-meta {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .modal-note {
+    margin: 10px 2px 0;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
 </style>
 </head>
 <body>
@@ -842,7 +914,7 @@
           <span class="brand-en">SMILE BOUTIQUE</span>
           <span class="brand-ko">스마일부티끄 금천구청점</span>
         </div>
-        <button class="event-pill" type="button" onclick="openEvent()">12월 EVENT</button>
+        <button class="event-pill" type="button" onclick="openEvent()">1월 EVENT</button>
       </div>
 
       <p class="hero-kicker">BODY RESET STUDIO</p>
@@ -883,9 +955,23 @@
   <!-- EVENT BANNER -->
   <section style="padding: 22px 20px 8px; border-bottom: none;">
     <div class="event-banner">
-      <span class="eb-badge">DECEMBER SPECIAL</span>
-      <h2 class="eb-title">연말, 내 맘대로 페이스 3회 패키지</h2>
-      <p class="eb-body">윤곽페이스 · 에너지조각페이스 · 나노페이스&amp;두피 · 필관리 (1회 정상가 15만 원 4가지 중 자유 조합 3회) + 신규 첫방문 50% 할인(속눈썹 제외)</p>
+      <span class="eb-badge eb-badge-wide">2027 JANUARY SPECIAL · 신규 전용 선착순 10명</span>
+      <h2 class="eb-title">1월 새해 바디리셋 3회 한정 이벤트</h2>
+      <div class="eb-events">
+        <div class="eb-ev">
+          <div class="eb-ev-name"><em>01</em> 블랙라벨 등관리 3회 바디리셋</div>
+          <div class="eb-ev-price">회원가 1회 18만 원 (3회 540,000원) → <strong>390,000원</strong></div>
+          <div class="eb-ev-sub">회당 130,000원 · 150,000원 혜택</div>
+        </div>
+        <div class="eb-ev">
+          <div class="eb-ev-name"><em>02</em> 프랑스 피히츠(PHYT’S) 아로마 전신 바디톡스 3회</div>
+          <div class="eb-ev-price">전신 1회 18만 원 (3회 540,000원) → <strong>450,000원</strong></div>
+          <div class="eb-ev-sub">토니피앙 포함 오가닉 프로 8종 맞춤 블렌딩 · 회당 150,000원 · 90,000원 혜택</div>
+        </div>
+      </div>
+      <p class="eb-extra">🎁 신규 첫방문 50% 할인 (속눈썹 제외)</p>
+      <p class="eb-body">2027.01.02 ~ 01.31 · 신규 첫 등록 고객 전용 · 각 선착순 10명 · 1인 1회 · 등록일로부터 1개월 이내 사용</p>
+      <p class="eb-body" style="font-size:11px; color:rgba(250,246,240,0.62);">* 의료적 해독·감량 치료가 아닌 순환·바디 컨디션 관리이며, 개인차가 있을 수 있습니다.</p>
       <button class="eb-btn" type="button" onclick="openEvent()">이벤트 팝업 자세히 보기</button>
     </div>
   </section>
@@ -1199,25 +1285,34 @@
 <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="evTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <p class="modal-eyebrow">DECEMBER SPECIAL</p>
-      <h2 id="evTitle">이번 달 이벤트 안내</h2>
-      <p>스마일부티끄 금천구청점 · 2026년 12월 한정</p>
+      <p class="modal-eyebrow ko">2027 JANUARY SPECIAL · 신규 전용 선착순 10명</p>
+      <h2 id="evTitle">1월 새해 바디리셋<br>3회 한정 이벤트</h2>
+      <p>스마일부티끄 금천구청점 · 2027년 1월 한정</p>
     </div>
     <div class="modal-body">
       <div class="modal-item">
-        <strong>✨ 연말 내 맘대로 페이스 3회</strong>
-        윤곽페이스 · 에너지조각페이스 · 나노페이스&amp;두피 · 필관리<br>
-        <span style="color:var(--gold-dark); font-size:12.5px;">1회 정상가 15만 원 프리미엄 4가지 중 자유 조합</span>
+        <strong>01 · 블랙라벨 등관리 3회 바디리셋</strong>
+        회원가 1회 18만 원 (3회 540,000원)<br>
+        <span class="modal-price">→ 390,000원</span>
+        <span class="modal-meta">회당 130,000원 · 150,000원 혜택</span>
       </div>
       <div class="modal-item">
-        <strong>🎁 신규 첫방문 50% 할인</strong>
-        속눈썹 제외 · 네이버 예약 쿠폰 또는 카카오채널 문의<br>
+        <strong>02 · 프랑스 피히츠(PHYT’S) 아로마 전신 바디톡스 3회</strong>
+        토니피앙 포함 오가닉 프로 8종 맞춤 블렌딩<br>
+        전신 1회 18만 원 (3회 540,000원)<br>
+        <span class="modal-price">→ 450,000원</span>
+        <span class="modal-meta">회당 150,000원 · 90,000원 혜택</span>
+      </div>
+      <div class="modal-item">
+        <strong>🎁 신규 첫방문 50% 할인 (속눈썹 제외)</strong>
+        네이버 예약 쿠폰 또는 카카오채널 문의<br>
         <span style="color:var(--muted); font-size:12.5px;">블랙라벨 체험 한부위 15만 원 / 두부위 20만 원</span>
       </div>
       <div class="modal-item" style="margin-bottom:0; background:var(--cream);">
-        <strong>📅 1월 1일(금) 신정 휴무 안내</strong>
-        <span style="font-size:12.5px; color:var(--muted);">새해에도 건강한 라인으로 뵙겠습니다. 예약 서둘러 주세요!</span>
+        <strong>📌 이벤트 조건</strong>
+        <span style="font-size:12.5px; color:var(--muted);">2027.01.02 ~ 01.31 · 신규 첫 등록 고객 전용 · 각 선착순 10명 · 1인 1회 · 등록일로부터 1개월 이내 사용<br>📅 1월 1일(금) 신정 휴무</span>
       </div>
+      <p class="modal-note">* 의료적 해독·감량 치료가 아닌 순환·바디 컨디션 관리이며, 개인차가 있을 수 있습니다.</p>
     </div>
     <div class="modal-actions">
       <button type="button" onclick="hideToday()">오늘 그만 보기</button>
@@ -1242,14 +1337,14 @@
     document.getElementById('eventModal').classList.remove('open');
   }
   function hideToday() {
-    const key = 'smile_hide_event_' + new Date().toISOString().slice(0, 10);
+    const key = 'smile_hide_event_2027jan_' + new Date().toISOString().slice(0, 10);
     try { localStorage.setItem(key, '1'); } catch (e) {}
     closeEvent();
   }
 
   // Monthly holiday calendar (2nd & 4th Sundays + Jan 1)
-  let calYear = 2026;
-  let calMonth = 11; // 0-indexed -> December 2026
+  let calYear = 2027;
+  let calMonth = 0; // 0-indexed -> January 2027
   const dows = ['일', '월', '화', '수', '목', '금', '토'];
 
   function renderCal() {
@@ -1296,7 +1391,7 @@
 
   // Init
   renderCal();
-  const hideKey = 'smile_hide_event_' + new Date().toISOString().slice(0, 10);
+  const hideKey = 'smile_hide_event_2027jan_' + new Date().toISOString().slice(0, 10);
   let hidden = false;
   try { hidden = localStorage.getItem(hideKey) === '1'; } catch (e) {}
   if (!hidden) {
